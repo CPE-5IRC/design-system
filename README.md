@@ -88,4 +88,4 @@ En CI, une PR ne lance que les tests touchés par son diff (`vitest --changed`).
 
 ## Publier
 
-Monter la version dans `package.json`, merger, puis pousser un tag `v<version>` : le workflow `release` publie sur npm.
+Monter la version dans `package.json`, merger, puis pousser un tag `v<version>` : le workflow `release` publie sur npm par [Trusted Publishing](https://docs.npmjs.com/trusted-publishers), sans jeton.

@@ -4,6 +4,7 @@ on:
   push:
     tags: ["v*"]
 
+# Publication par Trusted Publishing : npm reconnaît ce workflow, sans jeton.
 permissions:
   contents: read
   id-token: write
@@ -22,6 +23,4 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      - run: pnpm publish --access public --no-git-checks --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --access public
