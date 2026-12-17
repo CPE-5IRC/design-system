@@ -1,5 +1,5 @@
 {
-  "name": "@cpe-5irc/design-system",
+  "name": "@cpe-5irc-tempo/design-system",
   "version": "0.1.0",
   "description": "Design system TEMPO : tokens, typos, logos, icônes et composants pour le web et React Native",
   "license": "MIT",
@@ -13,9 +13,9 @@
     "assets"
   ],
   "exports": {
-    "./tokens": "./dist/tokens/index.js",
-    "./web": "./dist/web.js",
-    "./native": "./dist/native.js",
+    "./tokens": "./dist/shared/tokens/index.js",
+    "./web": "./dist/web/index.js",
+    "./native": "./dist/native/index.js",
     "./css/*": "./dist/css/*",
     "./assets/*": "./assets/*",
     "./package.json": "./package.json"

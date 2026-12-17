@@ -1,5 +1,5 @@
-import { type DrawingProps, DrawingSvg } from '../../brand/drawing.web.tsx';
-import { logo } from '../../brand/geometry.ts';
+import { logo } from '../../../shared/brand/geometry.ts';
+import { type DrawingProps, DrawingSvg } from '../../brand/drawing.tsx';
 
 export type LogoProps = DrawingProps;
 

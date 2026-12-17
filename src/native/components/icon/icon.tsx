@@ -1,7 +1,7 @@
 import type { StyleProp, ViewStyle } from 'react-native';
-import type { IconName } from '../../icons/names.ts';
-import { icons } from '../../icons/registry.native.ts';
-import { brand } from '../../tokens/color.ts';
+import type { IconName } from '../../../shared/icons/names.ts';
+import { brand } from '../../../shared/tokens/color.ts';
+import { icons } from '../../icons/registry.ts';
 
 export interface IconProps {
   name: IconName;

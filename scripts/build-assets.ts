@@ -4,8 +4,8 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
-import { type Drawing, logo, mark } from '../src/brand/geometry.ts';
-import { brand } from '../src/tokens/color.ts';
+import { type Drawing, logo, mark } from '../src/shared/brand/geometry.ts';
+import { brand } from '../src/shared/tokens/color.ts';
 
 interface Draw {
   drawing: Drawing;

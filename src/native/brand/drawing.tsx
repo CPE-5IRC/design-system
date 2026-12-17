@@ -1,7 +1,7 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Circle, Path, Svg } from 'react-native-svg';
-import { brand } from '../tokens/color.ts';
-import type { Drawing } from './geometry.ts';
+import type { Drawing } from '../../shared/brand/geometry.ts';
+import { brand } from '../../shared/tokens/color.ts';
 
 export interface DrawingProps {
   /** Hauteur en dp ; la largeur suit les proportions du dessin. */

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { expect, test } from 'vitest';
-import { brand } from '../../tokens/color.ts';
-import { Logo } from './logo.web.tsx';
+import { brand } from '../../../shared/tokens/color.ts';
+import { Logo } from './logo.tsx';
 
 test('is labelled and keeps its proportions', () => {
   render(<Logo height={50} />);

@@ -22,10 +22,10 @@ import {
   TriangleExclamationPoint,
   User,
   X,
-} from 'lucide-react';
-import { intersection } from './custom/intersection.ts';
-import { trafficLight } from './custom/traffic-light.ts';
-import type { IconName } from './names.ts';
+} from 'lucide-react-native';
+import { intersection } from '../../shared/icons/custom/intersection.ts';
+import { trafficLight } from '../../shared/icons/custom/traffic-light.ts';
+import type { IconName } from '../../shared/icons/names.ts';
 
 export const icons: Record<IconName, LucideIcon> = {
   alert: TriangleExclamationPoint,

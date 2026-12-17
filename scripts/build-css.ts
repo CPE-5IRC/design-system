@@ -12,7 +12,7 @@ import {
   shadow,
   space,
   text,
-} from '../src/tokens/index.ts';
+} from '../src/shared/tokens/index.ts';
 
 const kebab = (name: string) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 const block = (selector: string, vars: [string, string | number][]) =>

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { expect, test } from 'vitest';
-import { iconNames } from '../../icons/names.ts';
-import { Icon } from './icon.native.tsx';
+import { iconNames } from '../../../shared/icons/names.ts';
+import { Icon } from './icon.tsx';
 
 test.each(iconNames)('draws %s', (name) => {
   const { container } = render(<Icon name={name} />);

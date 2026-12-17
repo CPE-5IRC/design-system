@@ -7,7 +7,7 @@ La vitrine visuelle (règles de marque, exemples) est l'artefact « TEMPO » sur
 ## Installer
 
 ```bash
-pnpm add @cpe-5irc/design-system
+pnpm add @cpe-5irc-tempo/design-system
 ```
 
 Web : `pnpm add lucide-react`. Mobile : `pnpm add lucide-react-native react-native-svg`.
@@ -17,9 +17,9 @@ Web : `pnpm add lucide-react`. Mobile : `pnpm add lucide-react-native react-nati
 Web :
 
 ```tsx
-import '@cpe-5irc/design-system/css/fonts.css';
-import '@cpe-5irc/design-system/css/tokens.css';
-import { Icon, Logo } from '@cpe-5irc/design-system/web';
+import '@cpe-5irc-tempo/design-system/css/fonts.css';
+import '@cpe-5irc-tempo/design-system/css/tokens.css';
+import { Icon, Logo } from '@cpe-5irc-tempo/design-system/web';
 
 <Logo height={32} />
 <Icon name="roadworks" label="Travaux" />
@@ -31,8 +31,8 @@ Mobile (Expo) :
 
 ```tsx
 import { useFonts } from 'expo-font';
-import { fonts, Icon, Mark } from '@cpe-5irc/design-system/native';
-import { color, fontFace, space } from '@cpe-5irc/design-system/tokens';
+import { fonts, Icon, Mark } from '@cpe-5irc-tempo/design-system/native';
+import { color, fontFace, space } from '@cpe-5irc-tempo/design-system/tokens';
 
 const [loaded] = useFonts(fonts);
 <Text style={{ fontFamily: fontFace('display', 800), color: color.light.ink }}>18 min</Text>
@@ -44,29 +44,34 @@ Les assets d'app (`assets/app`) se branchent dans `app.json` : `icon.png`, `adap
 ## Organisation
 
 ```
-assets/            fichiers livrés tels quels
-  app/             icônes d'app, écran de lancement, favicon (générés)
-  fonts/           Gabarito, Figtree, DM Mono : TTF (natif), WOFF2 (web), licence OFL
-  logos/           logotype et symbole en SVG (générés)
+assets/              fichiers livrés tels quels
+  app/               icônes d'app, écran de lancement, favicon (générés)
+  fonts/             Gabarito, Figtree, DM Mono : TTF (natif), WOFF2 (web), licence OFL
+  logos/             logotype et symbole en SVG (générés)
 src/
-  tokens/          une catégorie par fichier : couleurs, typos, espaces…
-  brand/           dessin du logo et du symbole, et son rendu web et natif
-  icons/           noms des icônes, correspondance avec Lucide, icônes maison
-  fonts/           fichiers de police pour expo-font
-  components/      un dossier par composant
-  web.ts           ce qu'exporte @cpe-5irc/design-system/web
-  native.ts        ce qu'exporte @cpe-5irc/design-system/native
-scripts/           génération du CSS et des assets
+  shared/            ce qui ne dépend d'aucune plateforme
+    tokens/          une catégorie par fichier : couleurs, typos, espaces…
+    brand/           dessin du logo et du symbole
+    icons/           noms des icônes et icônes maison
+  web/               React pour le navigateur
+    index.ts         ce qu'exporte @cpe-5irc-tempo/design-system/web
+    components/      un dossier par composant, avec son test
+    brand/, icons/   rendu du logo, correspondance avec lucide-react
+  native/            React Native, même organisation que web/
+    index.ts         ce qu'exporte @cpe-5irc-tempo/design-system/native
+    fonts.ts         fichiers de police pour expo-font
+scripts/             génération du CSS et des assets
+test/native/         remplace react-native-svg dans les tests natifs
 ```
 
-Le code commun aux deux plateformes est dans un fichier `.ts` sans suffixe ; le code propre à une plateforme porte le suffixe `.web.tsx` ou `.native.tsx`, ses tests aussi.
+`web/` et `native/` n'importent jamais l'un de l'autre : ils ne partagent que `shared/`. Les deux ont les mêmes composants, sous les mêmes noms.
 
 ## Ajouter
 
-- **Un token** : l'ajouter dans le fichier de sa catégorie sous `src/tokens/`. Le CSS se régénère au build.
-- **Une icône Lucide** : son nom dans `src/icons/names.ts`, puis la même ligne dans `registry.web.ts` et `registry.native.ts`. Le typage refuse un registre incomplet.
-- **Une icône maison** : un fichier dans `src/icons/custom/`, dessiné selon le [guide Lucide](https://lucide.dev/guide/design/icon-design-guide) (grille 24, trait 2), puis comme ci-dessus.
-- **Un composant** : un dossier `src/components/<nom>/` avec `<nom>.web.tsx`, `<nom>.native.tsx` et leurs tests, puis une ligne dans `web.ts` et `native.ts`.
+- **Un token** : l'ajouter dans le fichier de sa catégorie sous `src/shared/tokens/`. Le CSS se régénère au build.
+- **Une icône Lucide** : son nom dans `src/shared/icons/names.ts`, puis la même ligne dans `src/web/icons/registry.ts` et `src/native/icons/registry.ts`. Le typage refuse un registre incomplet.
+- **Une icône maison** : un fichier dans `src/shared/icons/custom/`, dessiné selon le [guide Lucide](https://lucide.dev/guide/design/icon-design-guide) (grille 24, trait 2), puis comme ci-dessus.
+- **Un composant** : un dossier `src/web/components/<nom>/` avec `<nom>.tsx` et `<nom>.test.tsx`, le même dans `src/native/components/`, puis une ligne dans chaque `index.ts`.
 - **Un changement de logo ou de couleur de marque** : `pnpm assets` régénère `assets/logos` et `assets/app`.
 
 ## Développer

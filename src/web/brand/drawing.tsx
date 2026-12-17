@@ -1,5 +1,5 @@
-import { brand } from '../tokens/color.ts';
-import type { Drawing } from './geometry.ts';
+import type { Drawing } from '../../shared/brand/geometry.ts';
+import { brand } from '../../shared/tokens/color.ts';
 
 export interface DrawingProps {
   /** Hauteur en px ; la largeur suit les proportions du dessin. */

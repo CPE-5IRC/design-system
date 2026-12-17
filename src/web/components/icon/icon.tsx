@@ -1,5 +1,5 @@
-import type { IconName } from '../../icons/names.ts';
-import { icons } from '../../icons/registry.web.ts';
+import type { IconName } from '../../../shared/icons/names.ts';
+import { icons } from '../../icons/registry.ts';
 
 export interface IconProps {
   name: IconName;

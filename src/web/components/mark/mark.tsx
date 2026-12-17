@@ -1,5 +1,5 @@
-import { type DrawingProps, DrawingSvg } from '../../brand/drawing.web.tsx';
-import { mark } from '../../brand/geometry.ts';
+import { mark } from '../../../shared/brand/geometry.ts';
+import { type DrawingProps, DrawingSvg } from '../../brand/drawing.tsx';
 
 export type MarkProps = DrawingProps;
 
