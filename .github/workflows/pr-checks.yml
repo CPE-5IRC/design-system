@@ -1,0 +1,30 @@
+name: PR checks
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  pr-title:
+    name: pr-title
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Check Conventional Commits format
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|test|refactor|perf|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: [^A-Z ].*[^. ]$'
+          if [[ "$TITLE" =~ $pattern ]] && (( ${#TITLE} <= 72 )); then
+            echo "OK: $TITLE"
+            exit 0
+          fi
+          echo "::error::Invalid PR title: \"$TITLE\""
+          echo "Expected: <type>(<scope>): <description>"
+          echo "  types: feat, fix, docs, test, refactor, perf, build, ci, chore, revert"
+          echo "  lowercase start, no trailing period, 72 characters max"
+          echo "  example: feat(map): add live traffic layer"
+          exit 1
+
