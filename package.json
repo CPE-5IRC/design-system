@@ -1,0 +1,74 @@
+{
+  "name": "@cpe-5irc-tempo/design-system",
+  "version": "0.1.0",
+  "description": "Design system TEMPO : tokens, typos, logos, icônes et composants pour le web et React Native",
+  "license": "MIT",
+  "repository": "github:CPE-5IRC/design-system",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "exports": {
+    "./tokens": "./dist/shared/tokens/index.js",
+    "./web": "./dist/web/index.js",
+    "./native": "./dist/native/index.js",
+    "./css/*": "./dist/css/*",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/build-css.ts",
+    "assets": "node scripts/build-assets.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "test": "vitest run",
+    "test:affected": "vitest run --changed",
+    "prepack": "pnpm build"
+  },
+  "peerDependencies": {
+    "lucide-react": "^1.90.0",
+    "lucide-react-native": "^1.90.0",
+    "react": ">=19",
+    "react-native": ">=0.79",
+    "react-native-svg": ">=15"
+  },
+  "peerDependenciesMeta": {
+    "lucide-react": {
+      "optional": true
+    },
+    "lucide-react-native": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-svg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@resvg/resvg-js": "^2.6.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "jsdom": "^31.3.0",
+    "lucide-react": "^1.93.0",
+    "lucide-react-native": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-native": "^0.89.1",
+    "react-native-svg": "^15.16.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.5.1",
+  "engines": {
+    "node": ">=22.18"
+  }
+}
