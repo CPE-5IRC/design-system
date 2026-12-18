@@ -7,12 +7,13 @@ import { DoDont } from '../blocks/voice.tsx';
 
 TEMPO parle comme un bon régulateur : calme, précis, toujours un temps d'avance. On tutoie le voyageur, on informe la collectivité. Les deux registres suivent les mêmes règles.
 
-## Quatre règles
+## Cinq règles
 
 1. **Ce qui se passe, puis quoi faire.** Chaque message tient en deux temps : le fait, puis l'action. S'il n'y a rien à faire, on le dit aussi.
 2. **Le bénéfice avant la technique.** On parle de minutes, d'arrêts et de rues, pas d'algorithme. La technique ne sort que dans la console, et seulement quand elle aide à décider.
 3. **Honnête sur l'incertitude.** Une prévision reste une prévision : « vers 8 h 20 », « environ 5 min ». On ne promet jamais un feu vert ou une heure exacte.
-4. **Jamais de reproche.** Une erreur est un problème à régler, pas une faute de l'usager. On dit ce qui bloque et comment s'en sortir, sans excuse ni point d'exclamation.
+4. **Jamais d'incitation à la vitesse.** On ne promet pas les feux devant l'usager : un piéton peut faire passer un feu au rouge à tout moment. On ne parle ni d'onde verte ni de feux synchronisés, et aucun message ne pousse à se dépêcher pour attraper un feu. On parle de l'heure de départ, du temps de trajet et des perturbations évitées.
+5. **Jamais de reproche.** Une erreur est un problème à régler, pas une faute de l'usager. On dit ce qui bloque et comment s'en sortir, sans excuse ni point d'exclamation.
 
 ## Deux registres
 
@@ -65,7 +66,7 @@ TEMPO parle comme un bon régulateur : calme, précis, toujours un temps d'avanc
     },
     {
       when: 'Arrivée',
-      say: 'Arrivée à 8 h 18. 4 feux au vert d’affilée.',
+      say: 'Arrivée à 8 h 18. 16 min, 2 de moins que d’habitude.',
       avoid: 'Bravo !! Vous êtes arrivé·e à destination 🎉',
     },
   ]}
@@ -84,7 +85,7 @@ Une idée par notification, deux lignes au plus, l'heure ou la rue dans la premi
 | La veille, 19 h | Travaux demain rue Garibaldi. On t'a déjà trouvé un autre chemin. |
 | Le matin, 7 h 50 | Pars dans 5 min pour arriver vers 8 h 20. |
 | Avant le départ, si ça change | Ça ralentit sur ton trajet. Pars 6 min plus tôt. |
-| À l'arrivée | Arrivée à 8 h 18. 4 feux au vert d'affilée. |
+| À l'arrivée | Arrivée à 8 h 18. 16 min, 2 de moins que d'habitude. |
 
 ## Console collectivité : on informe
 
@@ -128,8 +129,8 @@ Les alertes suivent toujours le même ordre : `Objet · état depuis durée.` pu
 | -- | -- |
 | trajet | itinéraire optimisé |
 | ralenti · bloqué | congestionné · saturé |
-| feux qui s'adaptent | IA, apprentissage par renforcement |
-| onde verte | synchronisation des phases |
+| feux qui s'adaptent au trafic | IA, apprentissage par renforcement |
+| moins d'arrêts que d'habitude (mesuré) | onde verte, feux synchronisés, feu vert garanti |
 | carrefour | intersection, nœud |
 | travaux | événement de perturbation |
 | vers 8 h 20 | à 8 h 20 précises |
