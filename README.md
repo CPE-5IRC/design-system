@@ -2,7 +2,7 @@
 
 Le design system de TEMPO, partagé par `web` (React) et `mobile` (React Native) : tokens, typos, logos, icônes, assets d'app et composants.
 
-La vitrine visuelle (règles de marque, exemples) est l'artefact « TEMPO » sur claude.ai. Ce dépôt en est la source de code.
+Les règles de marque et les composants sont documentés dans le [Storybook](https://cpe-5irc.github.io/design-system/), généré depuis ce dépôt. Les maquettes des apps sont dans le fichier Figma de l'équipe et reprennent les mêmes tokens.
 
 ## Installer
 

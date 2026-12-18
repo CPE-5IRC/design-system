@@ -31,17 +31,17 @@ TEMPO parle comme un bon régulateur : calme, précis, toujours un temps d'avanc
   examples={[
     {
       when: 'Trajet du quotidien',
-      say: 'Pars à 7 h 55 pour arriver vers 8 h 20.',
+      say: 'Pars dans 10 min pour arriver vers 8 h 20.',
       avoid: 'Départ optimal calculé par notre algorithme : 07:55.',
     },
     {
       when: 'Perturbation, avec une solution',
-      say: 'Ça ralentit rue Garibaldi. Passe par Paul Bert : tu gagnes 6 min.',
-      avoid: 'Congestion détectée sur votre itinéraire.',
+      say: 'Rue Garibaldi fermée pour travaux. Passe par Paul Bert : 4 min de plus.',
+      avoid: 'Perturbation détectée sur votre itinéraire.',
     },
     {
       when: 'Perturbation, sans solution',
-      say: 'Ça bloque sur tout le secteur Part-Dieu. Compte 10 min de plus, on te prévient dès que ça repart.',
+      say: 'Le pont Lafayette est fermé jusqu’à 18 h. Compte 10 min de plus, on te prévient dès sa réouverture.',
       avoid: 'Aucun itinéraire alternatif disponible.',
     },
     {
@@ -56,12 +56,12 @@ TEMPO parle comme un bon régulateur : calme, précis, toujours un temps d'avanc
     },
     {
       when: 'Permission de localisation',
-      say: 'Pour te dire quand partir, TEMPO a besoin de savoir où tu es. Ta position ne sert qu’au calcul du trajet.',
+      say: 'Choisis « Toujours autoriser » : TEMPO enregistre tes trajets même app fermée. Ta position n’est envoyée que pendant un trajet.',
       avoid: 'TEMPO souhaite accéder à votre position.',
     },
     {
       when: 'Écran vide',
-      say: 'Aucun trajet pour l’instant. Ajoute ton trajet du matin : on te dira chaque jour quand partir.',
+      say: 'Aucun trajet pour l’instant. Ajoute un trajet quotidien : on te dira quand partir.',
       avoid: 'Aucune donnée.',
     },
     {
@@ -78,13 +78,13 @@ Une personne qui conduit ou pédale ne lit pas son écran. Pendant un trajet, l'
 
 ### Les notifications
 
-Une idée par notification, deux lignes au plus, l'heure ou la rue dans la première.
+Une idée par notification, deux lignes au plus, l'heure ou la rue dans la première. Quand rien ne change, rien ne part.
 
 | Moment | Message |
 | -- | -- |
-| La veille, 19 h | Travaux demain rue Garibaldi. On t'a déjà trouvé un autre chemin. |
-| Le matin, 7 h 50 | Pars dans 5 min pour arriver vers 8 h 20. |
-| Avant le départ, si ça change | Ça ralentit sur ton trajet. Pars 6 min plus tôt. |
+| La veille au soir, si une fermeture touche le trajet | Travaux demain rue Garibaldi. On t'a déjà trouvé un autre chemin. |
+| Avant le départ | Pars dans 5 min pour arriver vers 8 h 20. |
+| Le matin, si l'heure de départ bouge de plus de 5 min | Une fermeture touche ton trajet. Pars 6 min plus tôt. |
 | À l'arrivée | Arrivée à 8 h 18. 16 min, 2 de moins que d'habitude. |
 
 ## Console collectivité : on informe
@@ -93,7 +93,7 @@ Une idée par notification, deux lignes au plus, l'heure ou la rue dans la premi
   examples={[
     {
       when: 'Alerte',
-      say: 'Feu C4 · hors ligne depuis 4 min. Cycle fixe de sécurité actif.',
+      say: 'Feu C4 · hors ligne depuis 4 min. À qualifier.',
       avoid: 'Attention !! Problème critique sur un équipement',
     },
     {
@@ -113,7 +113,7 @@ Une idée par notification, deux lignes au plus, l'heure ou la rue dans la premi
     },
     {
       when: 'Confirmation d’une action lourde',
-      say: 'Passer C4 en cycle fixe ? TEMPO ne l’ajustera plus jusqu’à sa réactivation.',
+      say: 'Lever la fermeture rue Garibaldi ? Les usagers prévenus recevront une notification de fin.',
       avoid: 'Êtes-vous sûr de vouloir continuer ?',
     },
   ]}
