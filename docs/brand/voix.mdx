@@ -1,0 +1,155 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DoDont } from '../blocks/voice.tsx';
+
+<Meta title="Marque/Voix" />
+
+# Voix
+
+TEMPO parle comme un bon régulateur : calme, précis, toujours un temps d'avance. On tutoie le voyageur, on informe la collectivité. Les deux registres suivent les mêmes règles.
+
+## Cinq règles
+
+1. **Ce qui se passe, puis quoi faire.** Chaque message tient en deux temps : le fait, puis l'action. S'il n'y a rien à faire, on le dit aussi.
+2. **Le bénéfice avant la technique.** On parle de minutes, d'arrêts et de rues, pas d'algorithme. La technique ne sort que dans la console, et seulement quand elle aide à décider.
+3. **Honnête sur l'incertitude.** Une prévision reste une prévision : « vers 8 h 20 », « environ 5 min ». On ne promet jamais un feu vert ou une heure exacte.
+4. **Jamais d'incitation à la vitesse dans l'app.** On ne promet pas les feux devant l'usager : un piéton peut faire passer un feu au rouge à tout moment. On ne parle ni d'onde verte ni de feux synchronisés, et aucun message ne pousse à se dépêcher pour attraper un feu. On parle de l'heure de départ, du temps de trajet et des perturbations évitées. En communication (affiches, site, réseaux), « onde verte » reste un argument : il décrit ce que la ville fait à son échelle, pas une promesse faite à un trajet.
+5. **Jamais de reproche.** Une erreur est un problème à régler, pas une faute de l'usager. On dit ce qui bloque et comment s'en sortir, sans excuse ni point d'exclamation.
+
+## Deux registres
+
+| | App usager | Console collectivité |
+| -- | -- | -- |
+| On parle à | une personne qui se déplace | une équipe qui exploite le réseau |
+| Adresse | tutoiement | impersonnel, pas de « vous » inutile |
+| Phrase | courte, verbe d'action en tête | l'objet, puis l'état, puis l'action |
+| Ton | rassurant, direct | factuel, neutre |
+| Chiffres | arrondis, en clair : 18 min | exacts, en mono : 46 s, 14 véh. |
+
+## App usager : on te parle
+
+<DoDont
+  examples={[
+    {
+      when: 'Trajet du quotidien',
+      say: 'Pars à 7 h 55 pour arriver vers 8 h 20.',
+      avoid: 'Départ optimal calculé par notre algorithme : 07:55.',
+    },
+    {
+      when: 'Perturbation, avec une solution',
+      say: 'Ça ralentit rue Garibaldi. Passe par Paul Bert : tu gagnes 6 min.',
+      avoid: 'Congestion détectée sur votre itinéraire.',
+    },
+    {
+      when: 'Perturbation, sans solution',
+      say: 'Ça bloque sur tout le secteur Part-Dieu. Compte 10 min de plus, on te prévient dès que ça repart.',
+      avoid: 'Aucun itinéraire alternatif disponible.',
+    },
+    {
+      when: 'Erreur de saisie',
+      say: 'On ne trouve pas cette adresse. Essaie avec le numéro de la rue ou un lieu proche.',
+      avoid: 'Oups ! Une erreur est survenue.',
+    },
+    {
+      when: 'Hors ligne',
+      say: 'Pas de réseau. Tu vois le dernier état connu, mis à jour à 7 h 42.',
+      avoid: 'Erreur de connexion. Veuillez réessayer.',
+    },
+    {
+      when: 'Permission de localisation',
+      say: 'Pour te dire quand partir, TEMPO a besoin de savoir où tu es. Ta position ne sert qu’au calcul du trajet.',
+      avoid: 'TEMPO souhaite accéder à votre position.',
+    },
+    {
+      when: 'Écran vide',
+      say: 'Aucun trajet pour l’instant. Ajoute ton trajet du matin : on te dira chaque jour quand partir.',
+      avoid: 'Aucune donnée.',
+    },
+    {
+      when: 'Arrivée',
+      say: 'Arrivée à 8 h 18. 16 min, 2 de moins que d’habitude.',
+      avoid: 'Bravo !! Vous êtes arrivé·e à destination 🎉',
+    },
+  ]}
+/>
+
+### En route, on ne fait pas lire
+
+Une personne qui conduit ou pédale ne lit pas son écran. Pendant un trajet, l'app parle à voix haute en consignes de moins de huit mots (« À droite rue Paul Bert ») et garde les notifications écrites pour l'arrêt. Aucun message ne demande de toucher l'écran en roulant.
+
+### Les notifications
+
+Une idée par notification, deux lignes au plus, l'heure ou la rue dans la première.
+
+| Moment | Message |
+| -- | -- |
+| La veille, 19 h | Travaux demain rue Garibaldi. On t'a déjà trouvé un autre chemin. |
+| Le matin, 7 h 50 | Pars dans 5 min pour arriver vers 8 h 20. |
+| Avant le départ, si ça change | Ça ralentit sur ton trajet. Pars 6 min plus tôt. |
+| À l'arrivée | Arrivée à 8 h 18. 16 min, 2 de moins que d'habitude. |
+
+## Console collectivité : on informe
+
+<DoDont
+  examples={[
+    {
+      when: 'Alerte',
+      say: 'Feu C4 · hors ligne depuis 4 min. Cycle fixe de sécurité actif.',
+      avoid: 'Attention !! Problème critique sur un équipement',
+    },
+    {
+      when: 'Décision de TEMPO',
+      say: 'TEMPO a allongé le vert nord–sud de 6 s au carrefour C4 : 14 véhicules en attente.',
+      avoid: 'L’agent RL a optimisé la politique de la phase 2.',
+    },
+    {
+      when: 'Résultat',
+      say: 'Saxe / Paul Bert · attente moyenne 38 s, ↓ 18 % sur la semaine.',
+      avoid: 'Performance améliorée de façon significative.',
+    },
+    {
+      when: 'Action',
+      say: 'Programmer des travaux',
+      avoid: 'Créer un nouvel événement de perturbation',
+    },
+    {
+      when: 'Confirmation d’une action lourde',
+      say: 'Passer C4 en cycle fixe ? TEMPO ne l’ajustera plus jusqu’à sa réactivation.',
+      avoid: 'Êtes-vous sûr de vouloir continuer ?',
+    },
+  ]}
+/>
+
+Quand TEMPO change un feu, la console dit toujours **qui** (TEMPO ou une personne), **quoi** (la phase et la durée), **pourquoi** (ce qu'il a mesuré) et **depuis quand**. Une décision qu'on ne peut pas expliquer en une ligne ne s'affiche pas comme un fait.
+
+Les alertes suivent toujours le même ordre : `Objet · état depuis durée.` puis ce qui est fait ou à faire. Le niveau (critique, attention, info) passe par la couleur et l'icône, jamais par des majuscules ou des points d'exclamation.
+
+## Les mots
+
+| On dit | On évite |
+| -- | -- |
+| trajet | itinéraire optimisé |
+| ralenti · bloqué | congestionné · saturé |
+| feux qui s'adaptent au trafic | IA, apprentissage par renforcement |
+| moins d'arrêts que d'habitude (mesuré) | dans l'app : onde verte, feux synchronisés, feu vert garanti |
+| carrefour | intersection, nœud |
+| travaux | événement de perturbation |
+| vers 8 h 20 | à 8 h 20 précises |
+| hors ligne | erreur de communication |
+
+Dans la console, « agent », « phase » et « plan de feux » restent les mots justes pour les techniciens, à condition de dire ce qu'ils ont produit.
+
+## Les chiffres
+
+| | On écrit | On évite |
+| -- | -- | -- |
+| Heure | 7 h 55 | 07:55 |
+| Durée | 18 min | 18mn |
+| Mesure | 1 200 ms | 1200ms |
+| Écart | ↓ 18 % | -18% |
+| Horodatage console | 10:42:16 | 10h42m16s |
+
+Une espace insécable avant les unités, et DM Mono dès qu'un chiffre se compare. Dans l'app, on arrondit à la minute ; dans la console, on garde la précision utile.
+
+## Écriture inclusive
+
+On reformule plutôt que d'utiliser le point médian, que les lecteurs d'écran lisent mal : « Arrivée à 8 h 18 » plutôt que « Tu es arrivé·e ». Les noms de rôle restent neutres : « l'équipe », « la personne d'astreinte ».

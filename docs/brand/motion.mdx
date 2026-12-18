@@ -1,0 +1,54 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Flux, Gauge, MarkMotion } from '../blocks/motion.tsx';
+
+<Meta title="Marque/Motion" />
+
+# Motion
+
+Tout bouge à 100 bpm : un battement de 600 ms, des courbes douces, jamais d'arrêt sec. Six mouvements suffisent à toute la marque.
+
+| Token | Durée | Usage |
+| -- | -- | -- |
+| `--duration-quarter` | 150 ms | survol, appui |
+| `--duration-half` | 300 ms | apparition d'un élément |
+| `--duration-beat` | 600 ms | le battement de référence |
+| `--duration-double` | 1 200 ms | trajets, chargements |
+
+Deux courbes : `--ease-beat`, symétrique, pour ce qui va et vient ; `--ease-arrive`, qui ralentit à la fin, pour ce qui arrive quelque part.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 20 }}>
+  <div>
+    <MarkMotion kind="beat" />
+    <h3>Le battement</h3>
+    Le point fait l'aller-retour dans le o. Fin de vidéo, écran de lancement. *600 ms, aller-retour, `ease-beat`.*
+  </div>
+  <div>
+    <MarkMotion kind="loader" />
+    <h3>Le chargement</h3>
+    Le symbole seul, le point glisse d'un bout à l'autre. Remplace tous les spinners. *1 200 ms en boucle.*
+  </div>
+  <div>
+    <MarkMotion kind="state" />
+    <h3>L'état</h3>
+    Le point prend la couleur du trafic : icône, widget, notification. *1 200 ms par état, bascule franche.*
+  </div>
+  <div>
+    <MarkMotion kind="draw" />
+    <h3>L'apparition</h3>
+    Le trait se dessine, puis le point s'allume, comme un feu qui passe au vert. *Tracé 1 200 ms, `ease-arrive`.*
+  </div>
+  <div>
+    <Flux />
+    <h3>Le flux</h3>
+    Les files de capsules avancent vers la droite, chacune à sa vitesse. Fonds de vidéo, écrans d'attente. *16 battements par cycle, linéaire.*
+  </div>
+  <div>
+    <Gauge />
+    <h3>La jauge</h3>
+    Un point parcourt le trajet et se pose à droite, à l'arrivée. *1 200 ms, `ease-arrive`.*
+  </div>
+</div>
+
+## Accessibilité
+
+Quand l'utilisateur demande moins d'animations (`prefers-reduced-motion`), tout s'arrête dans sa position finale : rien ne doit dépendre d'une animation pour être compris.

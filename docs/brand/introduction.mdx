@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Logo } from '../../src/web/index.ts';
+
+<Meta title="Marque/Introduction" />
+
+<Logo height={56} />
+
+# Le design system TEMPO
+
+TEMPO règle les feux de la ville pour que le trafic garde le rythme. Ce site est la référence de sa marque et de ses composants, pour la console des collectivités (web) et l'app des usagers (React Native).
+
+Tout ce qu'on voit ici est rendu avec le vrai code du paquet `@cpe-5irc-tempo/design-system` : les couleurs, les typos et les icônes viennent des tokens, les composants sont ceux que les apps importent. Si une page et une app ne disent pas la même chose, c'est un bug.
+
+## Ce qu'on trouve ici
+
+- **Marque** : les principes, le logo, les couleurs, la typographie, les icônes, le motion, la voix et la campagne.
+- **Web** et **Natif** : chaque composant, ses variantes et ses réglages.
+
+Les maquettes et les explorations se font sur le canvas d'identité de marque ; ce qui est validé arrive ici.
+
+## Utiliser le paquet
+
+```bash
+pnpm add @cpe-5irc-tempo/design-system
+```
+
+Le mode d'emploi pour le web et pour Expo est dans le [README du dépôt](https://github.com/CPE-5IRC/design-system#readme).

@@ -31,7 +31,9 @@
     "format": "biome check --write",
     "test": "vitest run",
     "test:affected": "vitest run --changed",
-    "prepack": "pnpm build"
+    "prepack": "pnpm build",
+    "storybook": "node scripts/build-css.ts && storybook dev -p 6006",
+    "build:storybook": "node scripts/build-css.ts && storybook build -o storybook-static"
   },
   "peerDependencies": {
     "lucide-react": "^1.90.0",
@@ -57,6 +59,8 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
     "@resvg/resvg-js": "^2.6.2",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/react-native-web-vite": "^11.0.7",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
@@ -67,7 +71,11 @@
     "react-dom": "^19.3.1",
     "react-native": "^0.89.1",
     "react-native-svg": "^15.16.2",
+    "react-native-web": "^0.21.4",
+    "remark-gfm": "^4.0.1",
+    "storybook": "^11.0.7",
     "typescript": "^7.0.2",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.5.1",

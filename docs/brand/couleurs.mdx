@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { brand } from '../../src/shared/tokens/index.ts';
+import { BrandColors, ColorTokens } from '../blocks/colors.tsx';
+
+<Meta title="Marque/Couleurs" />
+
+# Couleurs
+
+Cinq couleurs de marque. Le vert, l'ambre et le rouge disent l'état du trafic ; le bitume et le béton portent tout le reste.
+
+<BrandColors
+  colors={[
+    { name: 'Vert signal', hex: brand.signal, use: 'La marque, et le trafic qui roule.' },
+    { name: 'Ambre', hex: brand.amber, use: 'Trafic ralenti, ce qui demande de l’attention.' },
+    { name: 'Rouge', hex: brand.red, use: 'Trafic bloqué, pannes. Jamais décoratif.' },
+    { name: 'Bitume', hex: brand.bitume, use: 'Texte, console de nuit.' },
+    { name: 'Béton', hex: brand.beton, use: 'Fonds, surfaces calmes.' },
+  ]}
+/>
+
+## Les tokens
+
+Les composants n'utilisent jamais une couleur de marque en direct : ils passent par ces tokens, qui changent avec le thème. Sur le web, le thème Nuit s'active avec `data-theme="dark"` sur un parent ; en natif, on lit `color.light` ou `color.dark`.
+
+- `*-ink` : la version foncée, lisible en texte sur fond clair (4,5:1).
+- `*-soft` : le fond pâle des alertes et des pastilles.
+- `on-*` : la couleur du texte posé sur l'aplat.
+
+<ColorTokens />
