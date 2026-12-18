@@ -1,0 +1,17 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { IconGrid } from '../blocks/icons.tsx';
+
+<Meta title="Marque/Icônes" />
+
+# Icônes
+
+Les icônes viennent de [Lucide](https://lucide.dev) (licence ISC) : grille de 24, trait de 2, bouts et angles ronds, comme le logo. Lucide n'a ni feu tricolore ni carrefour : `traffic-light` et `intersection` sont dessinées pour TEMPO avec les mêmes règles.
+
+<IconGrid />
+
+## Règles
+
+- Tailles : 20 px dans la console, 24 px dans l'app, 28 px et plus pour illustrer. Jamais sous 16 px.
+- Une icône reste d'une seule couleur : l'état passe par le texte ou une pastille.
+- Une icône seule dans un bouton exige un libellé (`label`).
+- Une icône qui manque se prend d'abord dans Lucide. On n'en dessine une que si elle n'y existe pas, en suivant son [guide de dessin](https://lucide.dev/guide/design/icon-design-guide).

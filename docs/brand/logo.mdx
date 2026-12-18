@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { brand } from '../../src/shared/tokens/index.ts';
+import { Logo, Mark } from '../../src/web/index.ts';
+
+<Meta title="Marque/Logo" />
+
+# Le logo
+
+Un seul trait, d'épaisseur constante, aux bouts ronds. Le o s'étire en une piste où un point va et vient, comme le balancier d'un métronome. Ce point, c'est le feu : il prend la couleur de l'état du trafic.
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, margin: '24px 0' }}>
+  <div style={{ padding: 32, borderRadius: 14, background: 'var(--color-surface-raised)', border: '1px solid var(--color-line)' }}>
+    <Logo height={56} />
+  </div>
+  <div style={{ padding: 32, borderRadius: 14, background: 'var(--color-surface-inverse)' }}>
+    <Logo height={56} color="#fff" />
+  </div>
+</div>
+
+## Le symbole
+
+La piste et son point, sans les lettres : icône d'app, indicateur, favicon. Le point suit l'état du trafic.
+
+<div style={{ display: 'flex', gap: 24, alignItems: 'center', margin: '24px 0' }}>
+  <Mark height={48} />
+  <Mark height={48} dot={brand.amber} label="Trafic ralenti" />
+  <Mark height={48} dot={brand.red} label="Trafic bloqué" />
+  <div style={{ width: 112, height: 112, borderRadius: 26, background: brand.signal, display: 'grid', placeItems: 'center' }}>
+    <Mark height={44} color={brand.bitume} dot="#fff" label="Icône d'app" />
+  </div>
+</div>
+
+## Règles
+
+- Le point se pose toujours **à droite**, à l'arrivée.
+- Le trait garde son épaisseur : on agrandit le logo en entier, jamais le trait seul.
+- Sur fond vert, le trait passe en bitume et le point en blanc. Sur fond sombre, le trait passe en blanc.
+- On ne redessine pas le logo : on utilise les composants `Logo` et `Mark`, ou les fichiers de `assets/logos`.
+
+## Les fichiers
+
+Le paquet livre `assets/logos` (logotype et symbole, clair et inversé) et `assets/app` (icône iOS, icône adaptative et monochrome Android, écran de lancement, favicon). Tous sont générés depuis le même dessin par `pnpm assets`.

@@ -61,6 +61,8 @@ src/
     index.ts         ce qu'exporte @cpe-5irc-tempo/design-system/native
     fonts.ts         fichiers de police pour expo-font
 scripts/             génération du CSS et des assets
+docs/                pages de marque du Storybook
+.storybook/          configuration et thème du Storybook
 test/native/         remplace react-native-svg dans les tests natifs
 ```
 
@@ -73,6 +75,17 @@ test/native/         remplace react-native-svg dans les tests natifs
 - **Une icône maison** : un fichier dans `src/shared/icons/custom/`, dessiné selon le [guide Lucide](https://lucide.dev/guide/design/icon-design-guide) (grille 24, trait 2), puis comme ci-dessus.
 - **Un composant** : un dossier `src/web/components/<nom>/` avec `<nom>.tsx` et `<nom>.test.tsx`, le même dans `src/native/components/`, puis une ligne dans chaque `index.ts`.
 - **Un changement de logo ou de couleur de marque** : `pnpm assets` régénère `assets/logos` et `assets/app`.
+
+## Storybook
+
+La marque et les composants sont documentés dans Storybook, publié à chaque merge sur https://cpe-5irc.github.io/design-system/.
+
+- `docs/brand/` : une page MDX par sujet de marque (logo, couleurs, motion, voix…). Les blocs qu'elles utilisent sont dans `docs/blocks/` et ne partent pas dans le paquet.
+- `<composant>.stories.tsx`, à côté de chaque composant web et natif. Les composants natifs s'affichent dans le navigateur grâce à React Native Web.
+
+```bash
+pnpm storybook     # http://localhost:6006
+```
 
 ## Développer
 

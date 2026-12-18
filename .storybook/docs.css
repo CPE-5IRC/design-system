@@ -1,0 +1,11 @@
+/* Les pages de marque suivent la typographie TEMPO. */
+.sbdocs-wrapper .sbdocs-content {
+  max-width: 960px;
+  font-family: var(--font-sans);
+}
+.sbdocs-content h1,
+.sbdocs-content h2,
+.sbdocs-content h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}

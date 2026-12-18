@@ -1,0 +1,129 @@
+/* Démos de motion : toutes les durées et courbes viennent des tokens. */
+.tp-demo {
+  display: grid;
+  place-items: center;
+  height: 180px;
+  border-radius: 14px;
+  background: var(--color-surface-inverse);
+  overflow: hidden;
+}
+.tp-demo svg {
+  overflow: visible;
+}
+
+/* Battement : 600 ms l'aller-retour. Chargement : 1 200 ms. */
+.tp-beat {
+  animation: tp-slide var(--duration-half) var(--ease-beat) infinite alternate;
+}
+.tp-loader {
+  animation: tp-slide var(--duration-beat) var(--ease-beat) infinite alternate;
+}
+@keyframes tp-slide {
+  from {
+    transform: translateX(-76px);
+  }
+}
+
+.tp-state {
+  animation: tp-state calc(var(--duration-double) * 3) steps(1) infinite;
+}
+@keyframes tp-state {
+  0% {
+    fill: var(--color-signal);
+  }
+  33% {
+    fill: var(--color-amber);
+  }
+  66% {
+    fill: var(--color-red);
+  }
+}
+
+.tp-draw path {
+  stroke-dasharray: 600;
+  animation: tp-draw var(--duration-double) var(--ease-arrive) infinite;
+}
+.tp-draw circle {
+  animation: tp-light var(--duration-double) steps(1) infinite;
+}
+@keyframes tp-draw {
+  from {
+    stroke-dashoffset: 600;
+  }
+  60%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tp-light {
+  from {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+}
+
+.tp-flux {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+.tp-flux-row {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: tp-flow calc(var(--duration-beat) * 16) linear infinite;
+}
+.tp-flux-row:nth-child(2) {
+  animation-duration: calc(var(--duration-beat) * 12);
+}
+.tp-flux-row:nth-child(3) {
+  animation-duration: calc(var(--duration-beat) * 20);
+}
+.tp-flux-row span {
+  height: 14px;
+  border-radius: var(--radius-pill);
+}
+@keyframes tp-flow {
+  from {
+    transform: translateX(-50%);
+  }
+}
+
+.tp-gauge {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  width: 80%;
+}
+.tp-gauge span {
+  height: 14px;
+  border-radius: var(--radius-pill);
+}
+.tp-gauge i {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  animation: tp-travel var(--duration-double) var(--ease-arrive) infinite;
+}
+@keyframes tp-travel {
+  from {
+    right: 100%;
+  }
+  80%,
+  to {
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root .tp-demo * {
+    animation: none;
+  }
+}

@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["src/**", "scripts/**", "test/**", "*.ts", "*.json"]
+    "includes": ["src/**", "scripts/**", "test/**", "docs/**", ".storybook/**", "*.ts", "*.json"]
   },
   "formatter": {
     "indentStyle": "space",
@@ -16,5 +16,17 @@
     "formatter": {
       "quoteStyle": "single"
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["docs/**", ".storybook/**", "src/web/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noReactNativeRawText": "off"
+          }
+        }
+      }
+    }
+  ]
 }

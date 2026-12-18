@@ -1,0 +1,39 @@
+name: Storybook
+
+# Le site se construit seulement au merge : les PR n'attendent pas.
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "docs/**", ".storybook/**", "assets/**", "package.json", "pnpm-lock.yaml"]
+  workflow_dispatch:
+
+concurrency:
+  group: storybook
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:storybook
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: storybook-static
+      - id: deployment
+        uses: actions/deploy-pages@v4
